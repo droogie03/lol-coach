@@ -1,0 +1,26 @@
+{
+  "name": "lol-coach-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:service": "pnpm --filter @lol-coach/service dev",
+    "dev:desktop": "pnpm --filter @lol-coach/desktop dev",
+    "build": "pnpm -r build",
+    "bundle:service": "pnpm --filter @lol-coach/service bundle",
+    "package:windows": "pnpm -r build && pnpm bundle:service && pnpm --filter @lol-coach/desktop tauri build",
+    "icons:generate": "node scripts/generate-icons.mjs",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["better-sqlite3", "esbuild"]
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.0",
+    "typescript": "^5.4.0"
+  }
+}
