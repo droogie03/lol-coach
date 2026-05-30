@@ -79,6 +79,9 @@ export function adaptRiotTimeline(
         timestampMs: evt.timestamp,
         type: evt.type,
         participantId: evt.participantId ?? null,
+        creatorId: evt.type === 'WARD_PLACED' || evt.type === 'WARD_KILL'
+          ? (evt as { creatorId?: number }).creatorId ?? null
+          : null,
         killerId: evt.killerId ?? null,
         victimId: evt.victimId ?? null,
         assistingParticipantIds: evt.assistingParticipantIds ?? null,
@@ -87,6 +90,7 @@ export function adaptRiotTimeline(
         monsterType: evt.monsterType ?? null,
         positionX: evt.position?.x ?? null,
         positionY: evt.position?.y ?? null,
+        itemId: (evt as { itemId?: number }).itemId ?? null,
         rawJson: JSON.stringify(evt),
       });
     }

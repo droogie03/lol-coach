@@ -1,5 +1,6 @@
-import { Router, type IRouter } from 'express';
+import { Router, type IRouter, type Request, type Response } from 'express';
 import { matchRepository } from './match.repository.js';
+import { matchService } from './match.service.js';
 import { AnalysisService } from '../analysis/analysis.service.js';
 import { benchmarkService } from '../analysis/benchmark.service.js';
 import { playerRepository } from '../player/player.repository.js';
@@ -12,6 +13,17 @@ import { getDb } from '../../db/sqlite.js';
 export const matchRouter: IRouter = Router();
 
 const analysisService = new AnalysisService();
+
+export function getTimelineEventsHandler(req: Request, res: Response): void {
+  const matchId = req.params['matchId'] as string;
+  const participantId = req.query['participantId'] !== undefined
+    ? Number(req.query['participantId'])
+    : undefined;
+  const result = matchService.getTimelineEvents(matchId, participantId);
+  res.json(result);
+}
+
+matchRouter.get('/:matchId/timeline-events', getTimelineEventsHandler);
 
 matchRouter.get('/by-puuid/:puuid', (req, res) => {
   const { puuid } = req.params;
@@ -30,6 +42,15 @@ matchRouter.get('/:matchId/participants', (req, res) => {
   const { matchId } = req.params;
   const participants = matchRepository.findParticipantsByMatchId(matchId);
   res.json(participants);
+});
+
+matchRouter.get('/:matchId/timeline-frames', (req, res) => {
+  const { matchId } = req.params;
+  const participantId = req.query['participantId'] !== undefined
+    ? Number(req.query['participantId'])
+    : undefined;
+  const frames = matchRepository.findTimelineFrames(matchId, participantId);
+  res.json({ frames });
 });
 
 matchRouter.post('/:matchId/analyze-all', async (req, res) => {

@@ -14,6 +14,7 @@ import { ItemsRow } from '../components/items-row';
 import { RuneDisplay } from '../components/rune-display';
 import { SummonerSpells } from '../components/summoner-spells';
 import { Scoreboard, type ScoreboardParticipant } from '../components/scoreboard';
+import { MatchMap } from '../components/match-map';
 
 interface BenchmarkEntry {
   metricKey: string;
@@ -346,6 +347,16 @@ export function MatchDetailPage() {
       {/* scoreboard */}
       {scoreboard && scoreboard.length > 0 && (
         <Scoreboard participants={scoreboard} />
+      )}
+
+      {/* match map */}
+      {matchId && scoreboard && scoreboard.length > 0 && (
+        <div className="bg-surface rounded-lg p-4 border border-border">
+          <h2 className="font-semibold text-sm mb-3">Mapa de la Partida</h2>
+          <div className="flex justify-center">
+            <MatchMap matchId={matchId} mapSize={450} />
+          </div>
+        </div>
       )}
 
       {/* scores breakdown */}

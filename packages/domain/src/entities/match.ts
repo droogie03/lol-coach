@@ -62,6 +62,7 @@ export interface MatchEvent {
   timestampMs: number;
   type: string;
   participantId: number | null;
+  creatorId: number | null;
   killerId: number | null;
   victimId: number | null;
   assistingParticipantIds: number[] | null;
@@ -70,5 +71,6 @@ export interface MatchEvent {
   monsterType: string | null;
   positionX: number | null;
   positionY: number | null;
+  itemId: number | null;
   rawJson: string | null;
 }

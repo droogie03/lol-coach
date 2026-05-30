@@ -123,13 +123,13 @@ export const matchRepository = {
     const db = getDb();
     const stmt = db.prepare(
       `INSERT OR IGNORE INTO match_events
-       (id, match_id, timestamp_ms, type, participant_id, killer_id, victim_id, assisting_participant_ids_json, ward_type, building_type, monster_type, position_x, position_y, raw_json)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+       (id, match_id, timestamp_ms, type, participant_id, creator_id, killer_id, victim_id, assisting_participant_ids_json, ward_type, building_type, monster_type, position_x, position_y, item_id, raw_json)
+       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
     );
     db.exec('BEGIN');
     try {
       for (const e of events) {
-        stmt.run(e.id, e.matchId, e.timestampMs, e.type, e.participantId, e.killerId, e.victimId, JSON.stringify(e.assistingParticipantIds), e.wardType, e.buildingType, e.monsterType, e.positionX, e.positionY, e.rawJson);
+        stmt.run(e.id, e.matchId, e.timestampMs, e.type, e.participantId, e.creatorId ?? null, e.killerId, e.victimId, JSON.stringify(e.assistingParticipantIds), e.wardType, e.buildingType, e.monsterType, e.positionX, e.positionY, e.itemId, e.rawJson);
       }
       db.exec('COMMIT');
     } catch (ex) {
@@ -348,6 +348,7 @@ function rowToEvent(row: Row): MatchEvent {
     timestampMs: row['timestamp_ms'] as number,
     type: row['type'] as string,
     participantId: (row['participant_id'] as number) ?? null,
+    creatorId: (row['creator_id'] as number) ?? null,
     killerId: (row['killer_id'] as number) ?? null,
     victimId: (row['victim_id'] as number) ?? null,
     assistingParticipantIds: row['assisting_participant_ids_json'] ? JSON.parse(row['assisting_participant_ids_json'] as string) : null,
@@ -356,6 +357,7 @@ function rowToEvent(row: Row): MatchEvent {
     monsterType: (row['monster_type'] as string) ?? null,
     positionX: (row['position_x'] as number) ?? null,
     positionY: (row['position_y'] as number) ?? null,
+    itemId: (row['item_id'] as number) ?? null,
     rawJson: (row['raw_json'] as string) ?? null,
   };
 }
